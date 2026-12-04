@@ -1,76 +1,100 @@
 (() => {
-"use strict";
-/* ===== EDIT ME: publish these as employment history only if they are accurate. ===== */
-const CONFIG = {
-  email: "rolysajwan@gmail.com",
-  phone: "+91-7289954971",
-  location: "Gurugram, Haryana, India",
-  skills: [
-    ["Data & records", ["Data Entry and Data Verification", "Financial Record Management", "Record Accuracy and Data Validation"]],
-    ["Excel & MIS", ["Microsoft Excel", "VLOOKUP and HLOOKUP", "Pivot Tables", "MIS Reporting", "Sorting, Filtering and Conditional Formatting"]],
-    ["Accounts & documentation", ["Accounts Operations", "Account Reconciliation Support", "Financial Documentation", "Microsoft Word"]]
-  ],
-  experience: [
-    { title: "Data Entry Operator | Accounts Executive | MIS Reporting", company: "Accenture", period: "November 2022 – Present",
-      description: "Support accurate business records, reporting workflows and documentation through structured data handling and spreadsheet-based reporting.",
-      points: ["Maintain and verify records while checking entries for completeness and accuracy", "Prepare and update Excel reports for routine tracking and review", "Use spreadsheet functions, filters and pivot tables to organize information", "Maintain supporting documentation and follow established data-handling procedures"],
-      skills: ["Data accuracy", "Microsoft Excel", "MIS reporting", "Documentation"] },
-    { title: "Operations | Data Management & Reporting", company: "IBM", period: "September 2019 – October 2022",
-      description: "Organize operational information, verify source records and support reporting and documentation tasks.",
-      points: ["Review records against source information and flag inconsistencies for correction", "Maintain organized digital records and supporting documents", "Update spreadsheets and recurring reports for internal tracking", "Coordinate with team members to resolve data and documentation queries"],
-      skills: ["Data management", "Record verification", "Excel reporting", "Process documentation"] },
-    { title: "Process Associate | Data Processing & Quality Checks", company: "Genpact", period: "December 2018 – August 2019",
-      description: "Support process accuracy through careful data processing, record checks and consistent documentation.",
-      points: ["Enter and review information carefully, following defined process instructions", "Check records for missing or inconsistent details before submission", "Keep files and process documentation organized for easy reference", "Escalate exceptions and discrepancies to the appropriate team member"],
-      skills: ["Data entry", "Quality checks", "Attention to detail", "Process support"] }
-  ]
-};
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
+  const header = document.querySelector('.site-header');
+  const progress = document.getElementById('progress');
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
 
-const $ = (s, r = document) => r.querySelector(s);
-const H = (tag, props = {}, ...kids) => { const n = document.createElement(tag); for (const k in props) k === "class" ? n.className = props[k] : k === "text" ? n.textContent = props[k] : n.setAttribute(k, props[k]); n.append(...kids); return n; };
+  menuToggle?.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.firstChild.textContent = open ? 'CLOSE ' : 'MENU ';
+  });
+  navLinks?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuToggle?.setAttribute('aria-expanded', 'false');
+    if (menuToggle?.firstChild) menuToggle.firstChild.textContent = 'MENU ';
+  }));
 
-function initNav() {
-  const b = $("#burger"), m = $("#menu"); if (!b || !m) return;
-  const set = o => { m.classList.toggle("open", o); b.setAttribute("aria-expanded", o); };
-  b.addEventListener("click", () => set(!m.classList.contains("open")));
-  m.addEventListener("click", e => e.target.closest("a") && set(false));
-  document.addEventListener("keydown", e => e.key === "Escape" && set(false));
-  if (!("IntersectionObserver" in window)) return;
-  const links = [...m.querySelectorAll("a")];
-  const io = new IntersectionObserver(es => es.forEach(en => en.isIntersecting && links.forEach(a => a.classList.toggle("on", a.hash === "#" + en.target.id))), { rootMargin: "-45% 0px -50% 0px" });
-  links.forEach(a => { const t = $(a.hash); t && io.observe(t); });
-}
-function renderSkills() {
-  const root = $("#skill-list"); if (!root) return;
-  let n = 0;
-  CONFIG.skills.forEach(([g, items]) => root.append(H("div", { class: "group reveal" }, H("h3", { class: "mono", text: g }),
-    ...items.map(s => H("div", { class: "skill" }, H("span", { text: s }), H("span", { "aria-hidden": "true", text: String(++n).padStart(2, "0") }))))));
-}
-function renderExperience() {
-  const ol = $("#timeline"); if (!ol) return;
-  CONFIG.experience.forEach(j => ol.append(H("li", { class: "job reveal" },
-    H("p", { class: "mono when", text: j.period }),
-    H("div", {}, H("h3", { text: j.title }), H("p", { class: "mono co", text: j.company }), H("p", { text: j.description }),
-      H("ul", {}, ...j.points.map(p => H("li", { text: p }))),
-      H("ul", { class: "chips", "aria-label": "Skills used" }, ...j.skills.map(s => H("li", { text: s })))))));
-}
-function renderContact() {
-  const ul = $("#links"); if (!ul) return;
-  const tel = CONFIG.phone.replace(/[^\d+]/g, "");
-  [["Email", CONFIG.email, "mailto:" + CONFIG.email], ["Phone", CONFIG.phone, "tel:" + tel]].forEach(([l, t, h]) =>
-    ul.append(H("li", {}, H("a", { href: h }, H("span", { text: t }), H("small", { text: l })))));
-  ul.append(H("li", {}, H("a", { href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.location), target: "_blank", rel: "noopener noreferrer" }, H("span", { text: CONFIG.location }), H("small", { text: "Location" }))));
-}
-function initReveal() {
-  const items = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window)) return items.forEach(i => i.classList.add("in"));
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
-  items.forEach(i => io.observe(i));
-}
-function init() {
-  document.documentElement.classList.add("js");
-  const y = $("#year"); if (y) y.textContent = new Date().getFullYear();
-  [initNav, renderSkills, renderExperience, renderContact, initReveal].forEach(f => { try { f(); } catch (e) { console.error(f.name, e); } });
-}
-document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
+  const updateScroll = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (progress) progress.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+    header?.classList.toggle('scrolled', window.scrollY > 24);
+  };
+  window.addEventListener('scroll', updateScroll, { passive: true });
+  updateScroll();
+
+  const revealItems = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    }), { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+    revealItems.forEach((item, i) => { item.style.transitionDelay = `${(i % 3) * 75}ms`; observer.observe(item); });
+  } else revealItems.forEach(item => item.classList.add('is-visible'));
+
+  // Lightweight ambient particle field; gracefully skips on reduced-motion devices.
+  const canvas = document.getElementById('ambient');
+  const ctx = canvas?.getContext('2d', { alpha: true });
+  if (canvas && ctx && !reduceMotion) {
+    let width = 0, height = 0, dpr = 1, particles = [], frame = 0;
+    const pointer = { x: -1000, y: -1000 };
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      width = window.innerWidth; height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr); canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`; canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.min(95, Math.floor(width * height / 17000));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width, y: Math.random() * height,
+        vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18,
+        r: Math.random() * 1.5 + .35, tint: Math.random()
+      }));
+    };
+    const draw = () => {
+      frame = requestAnimationFrame(draw);
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < -5) p.x = width + 5; if (p.x > width + 5) p.x = -5;
+        if (p.y < -5) p.y = height + 5; if (p.y > height + 5) p.y = -5;
+        const nearPointer = Math.hypot(p.x - pointer.x, p.y - pointer.y) < 170;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.tint > .55 ? 'rgba(231,184,120,.48)' : 'rgba(134,224,210,.4)'; ctx.fill();
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j], dx = p.x - q.x, dy = p.y - q.y, distance = Math.hypot(dx, dy);
+          if (distance < 105) {
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(134,224,210,${(1 - distance / 105) * (nearPointer ? .16 : .075)})`;
+            ctx.lineWidth = .55; ctx.stroke();
+          }
+        }
+      }
+    };
+    window.addEventListener('resize', resize, { passive: true });
+    if (finePointer) window.addEventListener('pointermove', e => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) cancelAnimationFrame(frame); else draw();
+    });
+    resize(); draw();
+  }
+
+  if (finePointer && !reduceMotion) {
+    document.querySelectorAll('.button').forEach(button => {
+      button.addEventListener('pointermove', event => {
+        const rect = button.getBoundingClientRect();
+        const x = (event.clientX - rect.left - rect.width / 2) * .08;
+        const y = (event.clientY - rect.top - rect.height / 2) * .12;
+        button.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      button.addEventListener('pointerleave', () => { button.style.transform = ''; });
+    });
+  }
 })();
