@@ -601,3 +601,20 @@ a {color:inherit}
 
 .hero-kicker::before{display:none}
 .hero-kicker .status-dot{flex:none}
+
+
+/* Refinements: premium nameplate, uncropped square hero, compact complete skills */
+.brand-text strong { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.55rem; font-weight: 700; letter-spacing: -.025em; line-height: 1; }
+.brand-text small { letter-spacing: .045em; }
+.hero-name { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; letter-spacing: -.045em; text-transform: none; line-height: .88; }
+.hero-name .hero-last { color: #c4e5ce; }
+.hero-image-shell { aspect-ratio: 1 / 1; width: 100%; }
+.hero-image-shell img { display: block; width: 100%; height: 100%; aspect-ratio: 1 / 1; object-fit: contain; object-position: center; border-radius: 20px; background: #0b1010; }
+.skills-compact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.skill-compact { min-width: 0; padding: clamp(18px, 2.3vw, 27px); border-radius: 22px; background: linear-gradient(145deg, rgba(31,45,39,.92), rgba(13,21,18,.96)); border: 1px solid rgba(205,238,216,.095); box-shadow: 12px 15px 28px rgba(0,0,0,.24), -3px -3px 12px rgba(255,255,255,.018), inset 1px 1px 1px rgba(255,255,255,.055), inset -2px -2px 5px rgba(0,0,0,.2); }
+.skill-compact h3 { color: #e8f2eb; font: 600 clamp(1.15rem, 1.8vw, 1.45rem)/1.2 "Space Grotesk", sans-serif; letter-spacing: -.025em; margin-bottom: 8px; }
+.skill-compact p { color: #9eafa4; font-size: .86rem; line-height: 1.65; margin-bottom: 12px; }
+.skill-compact ul { display: grid; gap: 6px; }
+.skill-compact li { position: relative; padding-left: 14px; color: #c0cec4; font-size: .81rem; line-height: 1.5; }
+.skill-compact li::before { content: ""; position: absolute; left: 0; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: #83b999; box-shadow: 0 0 8px rgba(131,185,153,.25); }
+@media (max-width: 720px) { .skills-compact-grid { grid-template-columns: 1fr; gap: 14px; } .skill-compact { padding: 20px; } .brand-text strong { font-size: 1.4rem; } }
