@@ -1,17 +1,17 @@
-# Rahul Sajwan — Creative Portfolio
+# Rahul Sajwan — Portfolio
 
-A responsive static portfolio exploring creative technology, visual storytelling, selected work, and design process.
+A simple, responsive portfolio for my work in **web development and accounts**.
 
-## Project structure
+## Projects
+- Personal portfolio website
+- DevGanga Amrit — brand website and visual identity reference
+- Small website layout and front-end experiments
 
-- `index.html` — portfolio content and page metadata
-- `styles.css` — layout, responsive styling, and animations
-- `script.js` — navigation, scroll effects, reveal transitions, and ambient particles
-- `assets/` — portfolio imagery and favicon
+## Built with
+HTML, CSS and JavaScript. Published with GitHub Pages.
 
 ## Run locally
-
-There is no build step or package installation. From the repository root, start any static web server; for example:
+From this directory, run:
 
 ```sh
 python -m http.server 8000
@@ -19,8 +19,8 @@ python -m http.server 8000
 
 Then open `http://localhost:8000`.
 
-## Deployment
-
-The portfolio is a static site at the repository root and should be published as such by GitHub Pages. `.nojekyll` disables Jekyll processing, and no build workflow or package installation is required.
-
-The uploaded source archive, `Rahul-Sajwan-Creative-Portfolio.zip`, is retained in the repository as the migration source and is not referenced by the homepage.
+## Main files
+- `index.html` — page content
+- `css/portfolio.css` — layout, responsive styles and glass-clay visual system
+- `js/portfolio.js` — navigation and current year
+- `assets/` — the current hero image, DevGanga Amrit logo and favicon
